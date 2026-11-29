@@ -27,6 +27,7 @@ $inscritos = $conexion->query("SELECT * FROM inscripciones ORDER BY id DESC")->f
         <th>Nivel</th>
         <th>Horario</th>
         <th>Fecha</th>
+        <th>Eliminar</th>
       </tr>
       <?php
 
@@ -38,6 +39,13 @@ $inscritos = $conexion->query("SELECT * FROM inscripciones ORDER BY id DESC")->f
         echo "<td>" . htmlspecialchars($fila["nivel"]) . "</td>";
         echo "<td>" . htmlspecialchars($fila["horario"]) . "</td>";
         echo "<td>" . $fila["fecha"] . "</td>";
+        // Botón para borrar a esta persona: envía su id a eliminar.php
+        echo "<td>";
+        echo "<form action='eliminar.php' method='post' onsubmit=\"return confirm('¿Seguro que quieres eliminar a este inscrito?')\">";
+        echo "<input type='hidden' name='id' value='" . $fila["id"] . "'>";
+        echo "<input type='submit' value='Eliminar' class='eliminar'>";
+        echo "</form>";
+        echo "</td>";
         echo "</tr>";
       }
       ?>
