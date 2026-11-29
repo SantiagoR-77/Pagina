@@ -931,3 +931,13 @@ body.extras {
     grid-template-columns: 1fr;
   }
 }
+
+.extras .sola {
+  padding: 22px 26px;
+}
+
+@media (max-width: 500px) {
+  .extras .sola {
+    padding: 16px;
+  }
+}
