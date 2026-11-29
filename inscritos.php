@@ -1,11 +1,7 @@
 <?php
-// LEE las inscripciones guardadas en SQLite y las muestra en una tabla.
 
-// 1. Conectarse a la base de datos
 include "conexion.php";
 
-// 2. Pedir todos los inscritos, de los más nuevos a los más viejos.
-//    fetchAll() trae todas las filas de una vez y las guarda en $inscritos.
 $inscritos = $conexion->query("SELECT * FROM inscripciones ORDER BY id DESC")->fetchAll();
 ?>
 <!DOCTYPE html>
@@ -33,8 +29,7 @@ $inscritos = $conexion->query("SELECT * FROM inscripciones ORDER BY id DESC")->f
         <th>Fecha</th>
       </tr>
       <?php
-      // 3. Recorrer los inscritos: cada vuelta del foreach es una persona (una fila).
-      //    htmlspecialchars evita que un texto guardado dañe la página.
+
       foreach ($inscritos as $fila) {
         echo "<tr>";
         echo "<td>" . $fila["id"] . "</td>";
