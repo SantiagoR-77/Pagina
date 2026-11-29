@@ -1,20 +1,12 @@
 <?php
-// Recibe los datos del formulario de inscripción y los GUARDA en SQLite.
 
-// 1. Conectarse a la base de datos (usa el archivo conexion.php)
 include "conexion.php";
 
-// 2. Recoger lo que llegó del formulario.
-//    $_POST es donde PHP deja los datos enviados con method="post";
-//    cada dato se busca por el "name" que tiene en el HTML.
 $nombre  = $_POST["nombre"];
 $celular = $_POST["celular"];
 $nivel   = $_POST["nivel"];
 $horario = $_POST["horario"];
-// La clave y los demás campos del formulario no se guardan: solo son de práctica.
 
-// 3. Guardar en la tabla. El INSERT se prepara con signos ? y los datos
-//    se pasan aparte: así nadie puede dañar la base escribiendo comillas o códigos.
 $orden = $conexion->prepare("INSERT INTO inscripciones (nombre, celular, nivel, horario) VALUES (?, ?, ?, ?)");
 $orden->execute([$nombre, $celular, $nivel, $horario]);
 ?>
