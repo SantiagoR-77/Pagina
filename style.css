@@ -941,3 +941,18 @@ body.extras {
     padding: 16px;
   }
 }
+
+.extras .eliminar {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 20px;
+  background-color: #7a2e0e;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.extras .eliminar:hover {
+  background-color: #5a2410;
+}
